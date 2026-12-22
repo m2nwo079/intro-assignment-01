@@ -6,3 +6,4 @@ seaborn
 torch
 pyyaml
 ucimlrepo
+ipykernel

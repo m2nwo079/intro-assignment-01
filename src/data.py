@@ -20,6 +20,9 @@ def load_data(cfg):
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         df.to_csv(cache_path, index=False)
 
+    # Drop exact duplicates before any split to block data leakage
+    df = df.drop_duplicates().reset_index(drop=True)
+
     X = df.drop(columns=target)
     y = df[target]
     return X, y

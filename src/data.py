@@ -7,9 +7,21 @@ from ucimlrepo import fetch_ucirepo
 
 
 def load_data(cfg):
-    dataset = fetch_ucirepo(id=cfg["data"]["id"])
-    X = dataset.data.features
-    y = dataset.data.targets[cfg["data"]["target"]]
+    cache_path = Path(cfg["data"]["cache_path"])
+    target = cfg["data"]["target"]
+
+    if cache_path.exists():
+        df = pd.read_csv(cache_path)
+    else:
+        dataset = fetch_ucirepo(id=cfg["data"]["id"])
+        # Store features and label in one file 
+        # so their row order can never drift apart
+        df = pd.concat([dataset.data.features, dataset.data.targets[target]], axis=1)
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(cache_path, index=False)
+
+    X = df.drop(columns=target)
+    y = df[target]
     return X, y
 
 

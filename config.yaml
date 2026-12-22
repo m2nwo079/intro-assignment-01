@@ -1,7 +1,7 @@
 data:
   id: 602
   target: Class
-  cache_path: data/bry_bean.csv
+  cache_path: data/dry_bean.csv
 
 split:
   ratios: [0.6, 0.2, 0.2]

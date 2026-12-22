@@ -39,6 +39,10 @@ def load_split(cfg):
     split = np.load(cfg["split"]["save_path"])
     return split["train"], split["val"], split["test"]
 
+def get_split(y, cfg):
+    if Path(cfg["split"]["save_path"]).exists():
+        return load_split(cfg)
+    return make_split(y, cfg)
 
 def subsample(idx_train, y, fraction, seed):
     # Stratified subset of the training indices for the data size experiment

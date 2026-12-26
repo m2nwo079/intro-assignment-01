@@ -1,11 +1,9 @@
 from src.data import load_data, get_split
 from sklearn.preprocessing import LabelEncoder, StandardScaler
+from sklearn.preprocessing import LabelEncoder, StandardScaler
 
-def preprocess(cfg):
 
-    X, y = load_data(cfg)
-    idx_train, idx_val, idx_test = get_split(y, cfg)
-
+def preprocess(X, y, idx_train, idx_val, idx_test):
     X_train = X.iloc[idx_train]
     X_val = X.iloc[idx_val]
     X_test = X.iloc[idx_test]
